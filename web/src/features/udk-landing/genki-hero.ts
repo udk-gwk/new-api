@@ -142,18 +142,18 @@ type Palette = { base: RGB; accent: RGB; brush: RGB[] }
  *  design/udk-digital-style.md. `genki` is the original multi-colour look (the default). */
 export const PALETTES: Record<'genki' | 'stt' | 'tts' | 'image' | 'api', Palette> = {
   genki: { base: [0.1, 0.1, 0.1], accent: [0, 0.4, 0.8], brush: [[1, 0, 0.5], [0, 1, 0.5], [1, 0.8, 0], [0.9, 0.9, 0.9]] },
-  // stt: pale blue #ebf4ff, hue ~212°
-  stt: { base: [0.03, 0.08, 0.16], accent: [0.1, 0.42, 0.82],
-    brush: [[0.45, 0.7, 1], [0.78, 0.88, 1], [0.04, 0.24, 0.58], [0.24, 0.56, 0.95]] },
-  // tts: pale apricot #fff4eb, hue ~28°
-  tts: { base: [0.2, 0.1, 0.04], accent: [0.88, 0.47, 0.14],
-    brush: [[1, 0.64, 0.32], [0.98, 0.84, 0.68], [0.62, 0.29, 0.07], [0.95, 0.56, 0.2]] },
+  // stt: its tool card's colours (tool-cards.ts, speech -1), DaNi 2026-12-11
+  stt: { base: [0.047, 0.114, 0.169], accent: [0, 0.345, 0.553],
+    brush: [[0.353, 0.643, 0.875], [0.741, 0.863, 0.969], [0, 0.204, 0.341], [0.118, 0.486, 0.741]] },
+  // tts: its tool card's colours (tool-cards.ts, speech 1), DaNi 2026-12-11
+  tts: { base: [0.098, 0.125, 0.196], accent: [0.392, 0.506, 0.804],
+    brush: [[0.749, 0.824, 0.996], [0.89, 0.922, 1], [0.286, 0.365, 0.561], [0.518, 0.651, 0.984]] },
   // image: pale violet #f6ebff, hue ~272°
   image: { base: [0.11, 0.05, 0.18], accent: [0.56, 0.27, 0.86],
     brush: [[0.76, 0.56, 1], [0.91, 0.84, 1], [0.36, 0.12, 0.6], [0.66, 0.4, 0.95]] },
-  // api: pale yellow #fffbe0, hue ~52°
-  api: { base: [0.17, 0.14, 0.03], accent: [0.86, 0.72, 0.1],
-    brush: [[1, 0.9, 0.35], [1, 0.96, 0.72], [0.6, 0.48, 0.04], [0.95, 0.8, 0.18]] },
+  // api: its tool card's colours (tool-cards.ts, api -1), DaNi 2026-12-11
+  api: { base: [0.137, 0.102, 0.016], accent: [0.478, 0.369, 0.008],
+    brush: [[0.808, 0.655, 0.243], [0.973, 0.906, 0.745], [0.31, 0.231, 0], [0.643, 0.498, 0]] },
 }
 
 // All durations are simulation steps. Scalars avoid brush-transition allocations.

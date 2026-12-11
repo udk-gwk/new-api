@@ -1,7 +1,7 @@
 /*
  * UdK GenKI Lab preset (`data-theme-preset="udk"`), the udk.digital page style:
  * Swiss grid drawn with black hairlines, Sora, uppercase micro-labels, no
- * rounded corners, no shadows, one pale tint (api: #fffbe0, dark #23200a) and
+ * rounded corners, no shadows, one pale tint (api: #fffbe0, dark #251d09) and
  * a blue focus ring. Light and dark: the dark tokens apply under upstream's
  * `.dark` class on <html> (ThemeProvider, or the pre-paint script that
  * rsbuild.config.ts injects into locked builds). Source of the style: udk-gwk
@@ -108,7 +108,7 @@
 :root.dark[data-theme-lock='udk'],
 .dark [data-theme-preset='udk'] {
   color-scheme: dark;
-  --udk-tint: #23200a;
+  --udk-tint: #251d09;
   --udk-focus: #66b3ff;
 
   --background: #0f0f0f;

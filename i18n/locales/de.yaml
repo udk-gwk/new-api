@@ -91,3 +91,11 @@ channel.upstream_update_added_models: "Beispiele hinzugefügter Modelle (zeige {
 channel.upstream_update_removed_models: "Beispiele entfernter Modelle (zeige {{.Shown}}/{{.Total}}): {{.Models}}"
 channel.upstream_update_failed_channels: "IDs fehlgeschlagener Kanäle (zeige {{.Shown}}/{{.Total}}): {{.Ids}}"
 channel.upstream_update_more_omitted: " ({{.Count}} weitere ausgelassen)"
+
+# rc.48–rc.52
+channel.notify_scheduled_subject: "Kanal \"{{.Name}}\" (#{{.Id}}): Plugin-Benachrichtigung"
+distributor.model_not_found: "Das Modell {{.Model}} ist für keine Gruppe konfiguriert, die dieser Anfrage zur Verfügung steht"
+relay.request_plugin_failed: "Ein Anfrage-Plugin ist fehlgeschlagen"
+relay.request_rejected: "Anfrage durch eine Richtlinie abgelehnt"
+relay.response_rejected: "Antwort durch eine Richtlinie gestoppt"
+relay.task_price_not_configured: "Das Modell {{.Model}} hat keinen Aufgabenpreis für das Plugin {{.Plugin}}; legen Sie in den Modellpreisen einen eigenen Preis für dieses Plugin fest"

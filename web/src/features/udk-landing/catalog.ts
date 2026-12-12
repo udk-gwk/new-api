@@ -21,7 +21,8 @@ For commercial licensing, please contact support@quantumnous.com
  * Public model aliases of the UdK GenKI Lab gateway, by where the data is
  * processed. Source of truth: services/aliases.yaml in the udk-gwk
  * infrastructure repo. Signed-in visitors see the live list from
- * /api/pricing instead; this catalogue only fills in level and model name.
+ * /api/pricing instead; this catalogue only fills in the level. It names no
+ * upstream model on purpose (DaNi 2026-12-12): aliases are repointed without notice.
  */
 export type Place = 'sovereign' | 'eu' | 'us'
 
@@ -29,7 +30,6 @@ export type CatalogModel = {
   id: string
   place: Place
   level: string
-  name: string
   experimental?: boolean
 }
 
@@ -40,34 +40,29 @@ export const CATALOG: CatalogModel[] = [
     id: 'sovereign-medium',
     place: 'sovereign',
     level: 'medium',
-    name: 'Qwen 3.8 Flash',
   },
   {
     id: 'eu-medium',
     place: 'eu',
     level: 'medium',
-    name: 'Claude Haiku 5.5',
     experimental: true,
   },
   {
     id: 'eu-high',
     place: 'eu',
     level: 'high',
-    name: 'GLM 5.3 Flash',
     experimental: true,
   },
   {
     id: 'eu-xhigh',
     place: 'eu',
     level: 'xhigh',
-    name: 'GPT-6.1 Terra',
     experimental: true,
   },
   {
     id: 'eu-max',
     place: 'eu',
     level: 'max',
-    name: 'GPT-6.1 Sol',
     experimental: true,
   },
 ]
@@ -99,7 +94,6 @@ export function resolveModels(liveIds: string[] | null): CatalogModel[] {
           id,
           place: placeOf(id) as Place,
           level: id.split('-')[1] ?? '',
-          name: '',
         }
     )
 }

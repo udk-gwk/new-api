@@ -5,7 +5,8 @@ package controller
 // The person is identified by the authentik subject, which is this instance's
 // oidc_id because both authentik providers use the same sub mode. A missing user
 // is created the way an OIDC signup would create it, including the signup group
-// from OIDC_GROUP_MAPPING. Root only; the caller is a server, never a browser.
+// from OIDC_GROUP_MAPPING, or in the group the request names. Root only; the caller
+// is a server, never a browser.
 
 import (
 	"errors"
@@ -42,6 +43,11 @@ type udkAgentKeyRequest struct {
 	AllModels bool `json:"all_models"`
 	// Refresh re-applies group and model rule to an existing key (agentopia's "reload models").
 	Refresh bool `json:"refresh"`
+	// Group, when set, is the group the key runs in instead of the best group: a new user
+	// is created in it, an existing key is moved to it (with or without refresh). An
+	// existing user keeps their own group, like on refresh, so the group must be one their
+	// group may use. Empty means the best group, as before.
+	Group string `json:"group"`
 }
 
 // udkBestGroup is the group a new agent key runs in: of the groups this user may pick
@@ -77,7 +83,10 @@ func udkGroupModelCount(group string) int64 {
 
 // udkApplyModelRule sets the key's group and model list from the request.
 func udkApplyModelRule(token *model.Token, userGroup string, req udkAgentKeyRequest) {
-	token.Group = udkBestGroup(userGroup)
+	token.Group = req.Group
+	if token.Group == "" {
+		token.Group = udkBestGroup(userGroup)
+	}
 	token.ModelLimitsEnabled = !req.AllModels
 	if req.AllModels {
 		token.ModelLimits = ""
@@ -105,6 +114,12 @@ func UdkProvisionAgentKey(c *gin.Context) {
 	}
 	if req.RemainQuota < 0 || req.RemainQuota > maxTokenQuota() {
 		common.ApiErrorT(c, "Invalid parameters")
+		return
+	}
+	// a group with a ratio is one the relay accepts on a key ("auto" is not a single group)
+	req.Group = strings.TrimSpace(req.Group)
+	if req.Group != "" && (req.Group == "auto" || !ratio_setting.ContainsGroupRatio(req.Group)) {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "unknown group: " + req.Group})
 		return
 	}
 
@@ -145,7 +160,9 @@ func UdkProvisionAgentKey(c *gin.Context) {
 				return
 			}
 		}
-		if group := system_setting.OIDCGroupForClaims(os.Getenv("OIDC_GROUP_MAPPING"), req.Groups); group != "" && ratio_setting.ContainsGroupRatio(group) {
+		if req.Group != "" {
+			user.Group = req.Group
+		} else if group := system_setting.OIDCGroupForClaims(os.Getenv("OIDC_GROUP_MAPPING"), req.Groups); group != "" && ratio_setting.ContainsGroupRatio(group) {
 			user.Group = group
 		}
 		if err := model.DB.Transaction(func(tx *gorm.DB) error { return user.InsertWithTx(tx, 0) }); err != nil {
@@ -157,6 +174,11 @@ func UdkProvisionAgentKey(c *gin.Context) {
 	}
 	if user.Status != common.UserStatusEnabled {
 		c.JSON(http.StatusForbidden, gin.H{"success": false, "message": "user is disabled"})
+		return
+	}
+	// the relay refuses a key whose group the user's own group may not use (TokenAuth)
+	if req.Group != "" && req.Group != user.Group && !service.IsUserSelectableGroup(user.Group, req.Group) {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "group " + req.Group + " is not usable by this user's group " + user.Group})
 		return
 	}
 
@@ -192,6 +214,13 @@ func UdkProvisionAgentKey(c *gin.Context) {
 		tokenCreated = true
 	} else if req.Refresh {
 		udkApplyModelRule(&token, user.Group, req)
+		if err := token.Update(); err != nil {
+			common.ApiError(c, err)
+			return
+		}
+		tokenUpdated = true
+	} else if req.Group != "" && token.Group != req.Group {
+		token.Group = req.Group
 		if err := token.Update(); err != nil {
 			common.ApiError(c, err)
 			return

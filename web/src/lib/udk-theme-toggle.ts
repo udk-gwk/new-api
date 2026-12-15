@@ -1,5 +1,4 @@
-// Copy of udk/infrastructure design/theme-toggle/theme-toggle.ts, written by tools/sync-udk-theme-toggle.ts.
-// Edit the original there and re-run the sync; changes made here are overwritten.
+// Copied from udk_ui priv/static/udk-theme-toggle.ts by its tools/sync.ts. Do not edit: change it in udk_ui and sync.
 // udk.digital theme toggle: one button whose line icon turns from moon to sun, after Aaron
 // Iker's "Dark / Light mode toggle" (codepen.io/aaroniker/pen/raaMMGx), drawn in the udk.digital
 // icon style (15px, 1.4px stroke, square caps, currentColor): a crescent moon that turns into a
@@ -8,6 +7,8 @@
 //
 // Two states, light and dark. System stays the default: no choice is stored until someone
 // toggles, and toggling to the theme the system already asks for removes the choice again.
+// A page with a fixed default (`fallback`, e.g. the GenKI website: light) always names the
+// theme in data-theme, so its CSS never follows the system.
 //
 // Styles: theme-toggle.css. Distributed by tools/sync-udk-theme-toggle.ts (stt and tts inline,
 // GenKI website and the new-api fork as copies). Edit here, then re-run the sync.
@@ -19,9 +20,11 @@ export interface ThemeOptions {
   key: string
   /** Browser bar colour per theme; must match the page's --bg token. */
   colors?: Record<ResolvedTheme, string>
+  /** The theme shown while nothing is stored. Unset: whatever the system asks for. */
+  fallback?: ResolvedTheme
 }
 
-const COLORS: Record<ResolvedTheme, string> = { light: '#ffffff', dark: '#0f0f0f' }
+const COLORS: Record<ResolvedTheme, string> = { light: '#ffffff', dark: '#191919' }
 
 /** The icon, the toggle's only content. Moon for light (click for dark), sun for dark; the
  *  morph between them is CSS on .tt-moon, .tt-sun and .tt-rays (theme-toggle.css). */
@@ -68,14 +71,16 @@ export function revealTheme(apply: () => void, origin?: Element | null): void {
 }
 
 /** Pages that theme by `data-theme` on <html>: sets it (or clears it when the system already
- *  asks for `next`), stores or drops the choice, and keeps the theme-color metas in step. */
-export function applyStoredTheme(next: ResolvedTheme, { key, colors = COLORS }: ThemeOptions): void {
+ *  asks for `next`), stores or drops the choice, and keeps the theme-color metas in step.
+ *  With a `fallback`, data-theme stays set and only the stored choice is dropped. */
+export function applyStoredTheme(next: ResolvedTheme, { key, colors = COLORS, fallback }: ThemeOptions): void {
   const root = document.documentElement
-  const system = next === systemTheme()
+  const isDefault = next === (fallback ?? systemTheme())
+  const system = isDefault && !fallback
   if (system) delete root.dataset.theme
   else root.dataset.theme = next
   try {
-    if (system) localStorage.removeItem(key)
+    if (isDefault) localStorage.removeItem(key)
     else localStorage.setItem(key, next)
   } catch {
     // Private mode or blocked storage: the choice holds for this page view only.

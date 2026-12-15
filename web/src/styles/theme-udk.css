@@ -1,7 +1,7 @@
 /*
  * UdK GenKI Lab preset (`data-theme-preset="udk"`), the udk.digital page style:
  * Swiss grid drawn with black hairlines, Sora, uppercase micro-labels, no
- * rounded corners, no shadows, one pale tint (api: #fffbe0, dark #251d09) and
+ * rounded corners, no shadows, one pale tint (api: #fffbe0, dark #30260e) and
  * a blue focus ring. Light and dark: the dark tokens apply under upstream's
  * `.dark` class on <html> (ThemeProvider, or the pre-paint script that
  * rsbuild.config.ts injects into locked builds). Source of the style: udk-gwk
@@ -102,39 +102,39 @@
 }
 
 /* Dark: the same grid inverted (spec dark tokens). Primary is a light fill
- * with a dark label. Status colours keep >= 4.5:1 on #0f0f0f (destructive
- * 6.9, success 11.0, warning 10.8, info 8.6, neutral 7.6), and their labels
+ * with a dark label. Status colours keep >= 4.5:1 on #191919 (destructive
+ * 6.3, success 10.1, warning 9.9, info 7.9, neutral 7.0), and their labels
  * are the page colour, so text on a filled badge has the same ratio. */
 :root.dark[data-theme-lock='udk'],
 .dark [data-theme-preset='udk'] {
   color-scheme: dark;
-  --udk-tint: #251d09;
+  --udk-tint: #30260e;
   --udk-focus: #66b3ff;
 
-  --background: #0f0f0f;
+  --background: #191919;
   --foreground: #f2f2f2;
-  --card: #0f0f0f;
+  --card: #191919;
   --card-foreground: #f2f2f2;
-  --popover: #0f0f0f;
+  --popover: #191919;
   --popover-foreground: #f2f2f2;
   --primary: #f2f2f2;
-  --primary-foreground: #0f0f0f;
-  --secondary: #0f0f0f;
+  --primary-foreground: #191919;
+  --secondary: #191919;
   --secondary-foreground: #f2f2f2;
-  --muted: #1a1a1a;
+  --muted: #242424;
   --muted-foreground: #a3a3a3;
-  --accent: #1a1a1a;
+  --accent: #242424;
   --accent-foreground: #f2f2f2;
   --destructive: #ff6b6b;
-  --destructive-foreground: #0f0f0f;
+  --destructive-foreground: #191919;
   --success: #4ade80;
-  --success-foreground: #0f0f0f;
+  --success-foreground: #191919;
   --warning: #f5b83d;
-  --warning-foreground: #0f0f0f;
+  --warning-foreground: #191919;
   --info: #66b3ff;
-  --info-foreground: #0f0f0f;
+  --info-foreground: #191919;
   --neutral: #a3a3a3;
-  --neutral-foreground: #0f0f0f;
+  --neutral-foreground: #191919;
   --border: #e6e6e6;
   --input: #e6e6e6;
 
@@ -147,18 +147,18 @@
   --overview-accent-2: #a3a3a3;
   --overview-accent-3: #6e6e6e;
 
-  --sidebar: #0f0f0f;
+  --sidebar: #191919;
   --sidebar-foreground: #f2f2f2;
   --sidebar-primary: #f2f2f2;
-  --sidebar-primary-foreground: #0f0f0f;
+  --sidebar-primary-foreground: #191919;
   --sidebar-accent-foreground: #f2f2f2;
   --sidebar-border: #e6e6e6;
 
-  --table-header: #0f0f0f;
-  --table-header-hover: #1a1a1a;
-  --table-row: #0f0f0f;
+  --table-header: #191919;
+  --table-header-hover: #242424;
+  --table-row: #191919;
   --skeleton-base: #1e2630;
-  --skeleton-highlight: #1a1a1a;
+  --skeleton-highlight: #242424;
 }
 
 /* No shadows anywhere; corners come from --radius (0). Avatars and the switch

@@ -1,0 +1,12 @@
+{
+  "note": "Written by udk_ui tools/sync.ts. The listed files are copies: change them in udk_ui, then sync.",
+  "ref": "v0.5.0",
+  "commit": "8a396ac44459",
+  "files": {
+    "web/public/udk-apple-touch-icon.png": "32716276d76c1b0001882af691249b388b6fc9cd8adee7df036fb22aa2cd3084",
+    "web/public/udk-favicon.png": "778ccb545e293de01c2f04167474bff58719e4455811dca66f50cf93355d75c8",
+    "web/src/features/udk-landing/genki-hero.ts": "9037d7f048d861bdb72d5f9821593af6cfaeb63e5d2cad2076eaa65dba12ac68",
+    "web/src/lib/udk-theme-toggle.ts": "a70b3344b9e8f04756f8781f384435fb7d34ff130e05bff8ea5650cfb2a5da51",
+    "web/src/styles/udk-theme-toggle.css": "ac321729fa05e29aca8146a9a92233e8ec1c4558b3c61645a4f0ac17b2583a7d"
+  }
+}

@@ -36,7 +36,7 @@ function themeHead(lock: string): string {
         document.documentElement.classList.add(theme)
       })()
     </script>`
-  const colors = { light: '#ffffff', dark: '#0f0f0f' }
+  const colors = { light: '#ffffff', dark: '#191919' }
   const metas = (['light', 'dark'] as const)
     .map(
       (scheme) =>

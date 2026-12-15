@@ -1,4 +1,4 @@
-/* Copy of udk/infrastructure design/theme-toggle/theme-toggle.css, written by tools/sync-udk-theme-toggle.ts. Edit the original and re-run the sync. */
+/* Copied from udk_ui priv/static/udk-theme-toggle.css by its tools/sync.ts. Do not edit: change it in udk_ui and sync. */
 /* udk.digital theme toggle, after Aaron Iker's pen (codepen.io/aaroniker/pen/raaMMGx), drawn
    as a udk.digital line icon: 15px, 1.4px stroke, square caps, currentColor. No box: the icon
    stands on whatever is behind it. The theme change itself opens as a square.

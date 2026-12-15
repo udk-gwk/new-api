@@ -1,5 +1,4 @@
-// Copy of udk/infrastructure design/genki-hero/genki-hero.ts, written by tools/sync-genki-hero.ts.
-// Edit the original there and re-run the sync; changes made here are overwritten.
+// Copied from udk_ui priv/static/genki-hero.ts by its tools/sync.ts. Do not edit: change it in udk_ui and sync.
 export interface HeroOptions {
   cell?: number
   maxTexels?: number
@@ -143,16 +142,16 @@ type Palette = { base: RGB; accent: RGB; brush: RGB[] }
 export const PALETTES: Record<'genki' | 'stt' | 'tts' | 'image' | 'api', Palette> = {
   genki: { base: [0.1, 0.1, 0.1], accent: [0, 0.4, 0.8], brush: [[1, 0, 0.5], [0, 1, 0.5], [1, 0.8, 0], [0.9, 0.9, 0.9]] },
   // stt: its tool card's colours (tool-cards.ts, speech -1), DaNi 2026-12-11
-  stt: { base: [0.047, 0.114, 0.169], accent: [0, 0.345, 0.553],
+  stt: { base: [0.071, 0.153, 0.216], accent: [0, 0.345, 0.553],
     brush: [[0.353, 0.643, 0.875], [0.741, 0.863, 0.969], [0, 0.204, 0.341], [0.118, 0.486, 0.741]] },
   // tts: its tool card's colours (tool-cards.ts, speech 1), DaNi 2026-12-11
-  tts: { base: [0.098, 0.125, 0.196], accent: [0.392, 0.506, 0.804],
+  tts: { base: [0.129, 0.165, 0.247], accent: [0.392, 0.506, 0.804],
     brush: [[0.749, 0.824, 0.996], [0.89, 0.922, 1], [0.286, 0.365, 0.561], [0.518, 0.651, 0.984]] },
-  // image: pale violet #f6ebff, hue ~272°
-  image: { base: [0.11, 0.05, 0.18], accent: [0.56, 0.27, 0.86],
-    brush: [[0.76, 0.56, 1], [0.91, 0.84, 1], [0.36, 0.12, 0.6], [0.66, 0.4, 0.95]] },
+  // image: its tool card's colours (palette/tool-cards.ts, studio = image 0.71), 2026-12-15
+  image: { base: [0.196, 0.137, 0.22], accent: [0.604, 0.392, 0.686],
+    brush: [[0.914, 0.702, 0.996], [0.961, 0.875, 0.996], [0.42, 0.282, 0.475], [0.761, 0.525, 0.855]] },
   // api: its tool card's colours (tool-cards.ts, api -1), DaNi 2026-12-11
-  api: { base: [0.137, 0.102, 0.016], accent: [0.478, 0.369, 0.008],
+  api: { base: [0.18, 0.137, 0.027], accent: [0.478, 0.369, 0.008],
     brush: [[0.808, 0.655, 0.243], [0.973, 0.906, 0.745], [0.31, 0.231, 0], [0.643, 0.498, 0]] },
 }
 

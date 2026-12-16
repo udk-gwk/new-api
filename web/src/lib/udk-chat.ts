@@ -17,7 +17,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 For commercial licensing, please contact support@quantumnous.com
 */
 /**
- * The UdK GenKI Lab chat (Chatwoot inbox "GenKI Lab" on chat.udk.digital,
+ * The UdK GenKI Lab chat (Chatwoot inbox "GenKI Lab" on support.udk.digital,
  * black widget) in builds locked to the `udk` preset. It appears only for
  * signed-in users and carries their UdK email: the inbox enforces HMAC
  * identity, so the email is signed by the backend
@@ -31,7 +31,7 @@ import i18n from 'i18next'
 import { api } from '@/lib/api'
 import { useAuthStore } from '@/stores/auth-store'
 
-const BASE_URL = 'https://chat.udk.digital'
+const BASE_URL = 'https://support.udk.digital'
 const WEBSITE_TOKEN = 'PZVaDZC6WmZ8VNvvDnkriCCV'
 const HELP_URL = 'https://help.udk.digital'
 
